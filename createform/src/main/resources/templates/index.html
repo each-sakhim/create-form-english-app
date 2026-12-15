@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Present Perfect Continuous — 30-Question Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f172a;
+      --primary: #1e3a8a;
+      --accent: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --easy-bg: #dcfce7;
+      --easy-tx: #15803d;
+      --med-bg: #fef3c7;
+      --med-tx: #b45309;
+      --hard-bg: #ffe4e6;
+      --hard-tx: #be123c;
+      --ok-bg: #dcfce7;
+      --ok-bd: #22c55e;
+      --ok-tx: #166534;
+      --err-bg: #fee2e2;
+      --err-bd: #ef4444;
+      --err-tx: #991b1b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+
+    .sticky-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+      border-radius: 20px;
+      box-shadow: 0 12px 28px rgba(30, 58, 138, 0.22);
+      margin-bottom: 18px;
+    }
+
+    .badge-uni {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.92rem;
+      opacity: 0.9;
+    }
+
+    .student-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tab {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab:hover {
+      border-color: var(--accent);
+      color: var(--primary);
+    }
+
+    .tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    #result {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--accent);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
+    }
+
+    .result-top {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .result-student {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .result-score {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .result-msg {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .sync-status {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .sync-ok { color: var(--ok-tx); }
+    .sync-err { color: var(--err-tx); }
+
+    .breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat {
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .stat.easy { background: var(--easy-bg); color: var(--easy-tx); }
+    .stat.medium { background: var(--med-bg); color: var(--med-tx); }
+    .stat.hard { background: var(--hard-bg); color: var(--hard-tx); }
+
+    .stat .label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .card.hidden { display: none; }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .level-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .level-pill.easy { background: var(--easy-bg); color: var(--easy-tx); }
+    .level-pill.medium { background: var(--med-bg); color: var(--med-tx); }
+    .level-pill.hard { background: var(--hard-bg); color: var(--hard-tx); }
+
+    .topic-text {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .q-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin: 0 0 12px;
+      color: var(--navy);
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.15s ease;
+    }
+
+    .opt:hover {
+      border-color: var(--accent);
+      background: #f8fafc;
+    }
+
+    .opt input {
+      accent-color: var(--accent);
+      transform: scale(1.15);
+      cursor: pointer;
+    }
+
+    .opt.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-bd);
+      color: var(--ok-tx);
+      font-weight: 600;
+    }
+
+    .opt.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-bd);
+      color: var(--err-tx);
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok-tx); }
+    .feedback.err { background: var(--err-bg); color: var(--err-tx); }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.99); }
+    .btn:hover { opacity: 0.93; }
+
+    .btn-submit {
+      flex: 1;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-reset {
+      background: #e2e8f0;
+      color: var(--navy);
+      min-width: 110px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 26px;
+    }
+
+    @media (max-width: 560px) {
+      .student-box { grid-template-columns: 1fr; }
+      header h1 { font-size: 1.4rem; }
+      .breakdown { gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-label" id="progressLabel">0 / 30 answered</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="badge-uni">Svay Rieng University • English Associate</div>
+      <h1>Present Perfect Continuous Quiz</h1>
+      <p>30 Questions (Easy → Medium → Hard) • Subject: Translation and Interpretation • Teacher: Mr. Kong Visal</p>
+    </header>
+
+    <div class="student-box">
+      <div class="field">
+        <label for="studentName">Full Name</label>
+        <input type="text" id="studentName" placeholder="Enter your name..." />
+      </div>
+      <div class="field">
+        <label for="studentGroup">Group / Class</label>
+        <input type="text" id="studentGroup" placeholder="Enter group or class..." />
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button type="button" class="tab active" data-filter="all">All (30)</button>
+      <button type="button" class="tab" data-filter="easy">Easy (1–10)</button>
+      <button type="button" class="tab" data-filter="medium">Medium (11–20)</button>
+      <button type="button" class="tab" data-filter="hard">Hard (21–30)</button>
+    </div>
+
+    <div id="result"></div>
+    <form id="quizForm"></form>
+
+    <div class="actions">
+      <button type="button" class="btn btn-submit" id="submitBtn" onclick="checkAnswers()">Check Answers</button>
+      <button type="button" class="btn btn-reset" onclick="resetQuiz()">Reset</button>
+    </div>
+
+    <footer>
+      Present Perfect Continuous • Group Presentation Practice Quiz
+    </footer>
+  </div>
+
+  <script>
+    const API_BASE = "http://localhost:8080/api/quiz";
+    let hasSubmitted = false;
+
+    const questions = [
+      { level: "easy", topic: "Basic Formula (+)", q: "She ______ English for three years.", opts: ["have been studying", "has been studying", "has studying", "is been studying"], ans: 1, fb: "Use 'has been + V-ing' with He/She/It." },
+      { level: "easy", topic: "Basic Formula (+)", q: "They ______ football all afternoon.", opts: ["has been playing", "have playing", "have been playing", "are been playing"], ans: 2, fb: "Use 'have been + V-ing' with I/You/We/They." },
+      { level: "easy", topic: "Basic Formula (+)", q: "It ______ since early this morning.", opts: ["has been raining", "have been raining", "has raining", "rained"], ans: 0, fb: "'It' takes 'has been + V-ing'." },
+      { level: "easy", topic: "Negative Form (−)", q: "We ______ waiting long.", opts: ["hasn't been", "haven't being", "haven't been", "don't have been"], ans: 2, fb: "Negative form: S + haven't/hasn't + been + V-ing." },
+      { level: "easy", topic: "Negative Form (−)", q: "He ______ sleeping well lately.", opts: ["haven't been", "hasn't been", "isn't been", "hasn't being"], ans: 1, fb: "'He' takes 'hasn't been'." },
+      { level: "easy", topic: "Question Form (?)", q: "______ you been working hard today?", opts: ["Has", "Are", "Do", "Have"], ans: 3, fb: "Question form: Have/Has + S + been + V-ing?" },
+      { level: "easy", topic: "Short Answers", q: "\"Has she been studying?\" — \"Yes, ______.\"", opts: ["she is", "she has", "she have", "she has been doing"], ans: 1, fb: "Short answer: Yes, she has. / No, she hasn't." },
+      { level: "easy", topic: "For vs. Since", q: "I have been living in Svay Rieng ______ 2022.", opts: ["for", "since", "from", "in"], ans: 1, fb: "Use 'since' + a starting point in time (2022)." },
+      { level: "easy", topic: "For vs. Since", q: "He has been working at this company ______ five years.", opts: ["for", "since", "during", "ago"], ans: 0, fb: "Use 'for' + a period/length of time (five years)." },
+      { level: "easy", topic: "For vs. Since", q: "They have been waiting at the bus stop ______ 30 minutes.", opts: ["since", "at", "for", "from"], ans: 2, fb: "Use 'for' + duration (30 minutes)." },
+
+      { level: "medium", topic: "Wh-Questions", q: "______ have you been studying English?", opts: ["How many", "How much", "How long", "What time"], ans: 2, fb: "Present Perfect Continuous focuses on duration ('How long...?')." },
+      { level: "medium", topic: "Wh-Questions", q: "What ______ doing all morning?", opts: ["have been they", "have they been", "they have been", "are they been"], ans: 1, fb: "Wh-question order: Wh- + have/has + S + been + V-ing?" },
+      { level: "medium", topic: "Contractions", q: "In \"She's been working all day,\" what does \"'s\" stand for?", opts: ["is", "has", "was", "does"], ans: 1, fb: "In 'She's been', \"'s\" means 'has', not 'is'." },
+      { level: "medium", topic: "Verb-ing Spelling", q: "Which is the correct -ing form of \"make\"?", opts: ["makeing", "making", "makking", "macking"], ans: 1, fb: "Drop silent -e before adding -ing (make → making)." },
+      { level: "medium", topic: "Verb-ing Spelling", q: "Which is the correct -ing form of \"swim\"?", opts: ["swiming", "swimmimg", "swimming", "swyming"], ans: 2, fb: "Double the final consonant for short CVC verbs (swim → swimming)." },
+      { level: "medium", topic: "Verb-ing Spelling", q: "Which is the correct -ing form of \"lie\"?", opts: ["lieing", "liing", "lying", "lyeing"], ans: 2, fb: "Change -ie to -y + -ing (lie → lying)." },
+      { level: "medium", topic: "Stress Spelling Rule", q: "Which pair is spelled CORRECTLY?", opts: ["begining / visiting", "beginning / visiting", "beginning / visitting", "playing / fixxing"], ans: 1, fb: "Double the consonant only if the last syllable is stressed: begin → beginning, visit → visiting." },
+      { level: "medium", topic: "Use 2: Present Evidence", q: "Look! The ground is wet. It ______.", opts: ["rains", "is rain", "has been raining", "have been raining"], ans: 2, fb: "Use 2 (Present Evidence): action just stopped with visible result now." },
+      { level: "medium", topic: "Use 3: Lately / Recently", q: "I ______ to the gym a lot lately.", opts: ["have been going", "went", "am go", "has been going"], ans: 0, fb: "Use 3 (Lately / recently): repeated action over a recent period." },
+      { level: "medium", topic: "Use 4: Temporary Situation", q: "She ______ with her friends this week while her house is being repaired.", opts: ["stays", "have been staying", "has been staying", "stayed"], ans: 2, fb: "Use 4 (Temporary situation): true for now, not permanent." },
+
+      { level: "hard", topic: "Simple vs. Continuous", q: "I ______ three books this month. (Focus on quantity/result)", opts: ["have read", "have been reading", "am reading", "has read"], ans: 0, fb: "Present Perfect Simple focuses on result or quantity (How many?)." },
+      { level: "hard", topic: "Simple vs. Continuous", q: "She ______ emails all morning, and she still has more to write.", opts: ["has written", "has been writing", "wrote", "writes"], ans: 1, fb: "Present Perfect Continuous focuses on the ongoing activity itself." },
+      { level: "hard", topic: "Simple vs. Continuous", q: "They ______ their homework. It is completely done!", opts: ["have been finishing", "have finished", "are finishing", "has finished"], ans: 1, fb: "Use Present Perfect Simple for a completed action." },
+      { level: "hard", topic: "Result vs. Activity", q: "He is out of breath because he ______.", opts: ["runs", "has run five times", "has been running", "is run"], ans: 2, fb: "Present evidence ('out of breath') points to a recently stopped continuous activity." },
+      { level: "hard", topic: "PC vs. PPC", q: "A: \"How long ______ English?\" — B: \"For two years.\"", opts: ["are you learning", "do you learn", "have you been learning", "were you learning"], ans: 2, fb: "Use Present Perfect Continuous (not Present Continuous) in 'How long...?' questions." },
+      { level: "hard", topic: "PC vs. PPC", q: "Please be quiet right now—I ______ for my exam.", opts: ["am studying", "have been studying", "have studied", "study"], ans: 0, fb: "Use Present Continuous for an action happening right now at this moment." },
+      { level: "hard", topic: "Stative Verbs", q: "We ______ each other since we were children.", opts: ["have been knowing", "have known", "are knowing", "knowed"], ans: 1, fb: "'Know' is a stative verb and is not used in -ing form." },
+      { level: "hard", topic: "Stative Verbs", q: "She ______ this car for five years.", opts: ["has been owning", "is owning", "has owned", "have owned"], ans: 2, fb: "'Own' is a stative verb → use Present Perfect Simple ('has owned')." },
+      { level: "hard", topic: "Error Correction", q: "Which sentence is grammatically CORRECT?", opts: ["I have working here since 2022.", "She have been working here for two years.", "He has been working here since three years.", "He has been working here for three years."], ans: 3, fb: "Use 'for' + length of time, do not drop 'been', and match subject with have/has." },
+      { level: "hard", topic: "Error Correction", q: "Which sentence is grammatically CORRECT?", opts: ["I have been study English for two hours.", "They haven't been waiting for a long time.", "How long are you living in Svay Rieng?", "I have been liking this song since last week."], ans: 1, fb: "Always use V-ing after 'been', use PPC with 'How long', and avoid -ing with stative verbs ('like')." }
+    ];
+
+    const form = document.getElementById("quizForm");
+    let currentFilter = "all";
+
+   function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+    function renderQuiz() {
+      form.innerHTML = questions.map((item, idx) => `
+        <div class="card" id="card-${idx}" data-level="${item.level}">
+          <div class="card-meta">
+            <span class="level-pill ${item.level}">${item.level}</span>
+            <span class="topic-text">${item.topic}</span>
+          </div>
+          <p class="q-title">${idx + 1}. ${item.q}</p>
+          <div class="options">
+            ${item.opts.map((opt, oIdx) => `
+              <label class="opt" id="opt-${idx}-${oIdx}">
+                <input type="radio" name="q${idx}" value="${oIdx}" onchange="updateProgress()" />
+                <span>${String.fromCharCode(65 + oIdx)}. ${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="feedback" id="fb-${idx}"></div>
+        </div>
+      `).join("");
+      applyFilter(currentFilter);
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const answered = form.querySelectorAll('input[type="radio"]:checked').length;
+      const pct = (answered / questions.length) * 100;
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("progressLabel").textContent = `${answered} / ${questions.length} answered`;
+    }
+
+    function applyFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll(".tab").forEach(t => {
+        t.classList.toggle("active", t.dataset.filter === filter);
+      });
+      document.querySelectorAll(".card").forEach(c => {
+        c.classList.toggle("hidden", filter !== "all" && c.dataset.level !== filter);
+      });
+    }
+
+    document.getElementById("tabs").addEventListener("click", (e) => {
+      if (e.target.classList.contains("tab")) {
+        applyFilter(e.target.dataset.filter);
+      }
+    });
+
+    async function saveSubmissionToBackend(payload) {
+      const syncEl = document.getElementById("syncStatus");
+      try {
+        const response = await fetch(`${API_BASE}/submissions`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        if (syncEl) {
+          syncEl.className = "sync-status sync-ok";
+          syncEl.textContent = "✔ Saved to database.";
+        }
+      } catch (err) {
+        hasSubmitted = false;
+        const submitBtn = document.getElementById("submitBtn");
+        if (submitBtn) submitBtn.disabled = false;
+        console.warn("Failed to save submission:", err);
+        if (syncEl) {
+          syncEl.className = "sync-status sync-err";
+          syncEl.textContent = "⚠ Could not connect to Spring Boot server.";
+        }
+      }
+    }
+
+    function checkAnswers() {
+      if (hasSubmitted) return;
+      hasSubmitted = true;
+
+      const submitBtn = document.getElementById("submitBtn");
+      if (submitBtn) submitBtn.disabled = true;
+
+      let total = 0;
+      const scores = { easy: 0, medium: 0, hard: 0 };
+
+      questions.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+        const fb = document.getElementById(`fb-${idx}`);
+
+        item.opts.forEach((_, oIdx) => {
+          document.getElementById(`opt-${idx}-${oIdx}`).classList.remove("correct", "wrong");
+        });
+
+        document.getElementById(`opt-${idx}-${item.ans}`).classList.add("correct");
+
+        if (selected && Number(selected.value) === item.ans) {
+          total++;
+          scores[item.level]++;
+          fb.className = "feedback show ok";
+          fb.textContent = "✔ Correct! " + item.fb;
+        } else {
+          if (selected) {
+            document.getElementById(`opt-${idx}-${selected.value}`).classList.add("wrong");
+          }
+          fb.className = "feedback show err";
+          fb.textContent = (selected ? "✘ Incorrect. " : "⚠ Not answered. ") + item.fb;
+        }
+      });
+
+      const name = document.getElementById("studentName").value.trim();
+      const group = document.getElementById("studentGroup").value.trim();
+      const studentLine = [name, group].filter(Boolean).map(escapeHtml).join(" • ");
+
+      const msg = total >= 27 ? "Excellent! You mastered Present Perfect Continuous."
+                : total >= 21 ? "Good job! Review the highlighted explanations."
+                : "Keep practicing! Review Part 1 of the slides and try again.";
+
+      const res = document.getElementById("result");
+      res.innerHTML = `
+        <div class="result-top">
+          ${studentLine ? `<div class="result-student">${studentLine}</div>` : ""}
+          <h2 class="result-score">${total} / ${questions.length}</h2>
+          <p class="result-msg">${msg}</p>
+          <div class="sync-status" id="syncStatus">Saving result...</div>
+        </div>
+        <div class="breakdown">
+          <div class="stat easy"><div class="label">Easy</div><div class="val">${scores.easy} / 10</div></div>
+          <div class="stat medium"><div class="label">Medium</div><div class="val">${scores.medium} / 10</div></div>
+          <div class="stat hard"><div class="label">Hard</div><div class="val">${scores.hard} / 10</div></div>
+        </div>
+      `;
+      res.style.display = "block";
+      applyFilter("all");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      saveSubmissionToBackend({
+        fullName: name || "Anonymous",
+        groupName: group || "",
+        totalScore: total,
+        totalQuestions: questions.length,
+        easyScore: scores.easy,
+        mediumScore: scores.medium,
+        hardScore: scores.hard
+      });
+    }
+
+    function resetQuiz() {
+      hasSubmitted = false;
+      const submitBtn = document.getElementById("submitBtn");
+      if (submitBtn) submitBtn.disabled = false;
+      document.getElementById("result").style.display = "none";
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
