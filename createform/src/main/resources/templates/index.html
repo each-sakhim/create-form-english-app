@@ -528,6 +528,52 @@
       updateProgress();
     }
 
+    // ឧទាហរណ៍ function ហៅ API ដោយមាន Loading និង Timeout (១៥ វិនាទី)
+async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const response = await fetch(url, {
+      ...options,
+      signal: controller.signal
+    });
+    if (!response.ok) {
+      throw new Error(`Server error (${response.status})`);
+    }
+    return await response.json();
+  } catch (error) {
+    if (error.name === "AbortError") {
+      throw new Error("Server កំពុងភ្ញាក់ ឬ network យឺត។ សូមព្យាយាមម្តងទៀត!");
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// របៀបប្រើពេល Submit Form / Load ទិន្នន័យ
+const submitBtn = document.querySelector("#submitBtn");
+const statusBox = document.querySelector("#statusMessage");
+
+async function handleSubmit(payload) {
+  if (submitBtn) submitBtn.disabled = true;
+  if (statusBox) statusBox.textContent = "កំពុងផ្ទុកទិន្នន័យ... សូមរង់ចាំបន្តិច";
+
+  try {
+    const result = await fetchWithTimeout("/api/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (statusBox) statusBox.textContent = "បានរក្សាទុកដោយជោគជ័យ!";
+    return result;
+  } catch (err) {
+    if (statusBox) statusBox.textContent = err.message;
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
+  }
+}
     function updateProgress() {
       const answered = form.querySelectorAll('input[type="radio"]:checked').length;
       const pct = (answered / questions.length) * 100;
