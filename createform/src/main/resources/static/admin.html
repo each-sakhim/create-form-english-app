@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Quiz Submissions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Admin View</span>
+        <h1>Quiz Submissions Dashboard</h1>
+        <p>Present Perfect Continuous (30 Questions) • Live data from Spring Boot</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-export" onclick="exportCSV()">Export CSV</button>
+        <button type="button" class="btn btn-refresh" onclick="loadSubmissions()">Refresh</button>
+      </div>
+    </header>
+
+    <div class="summary-grid">
+      <div class="stat-card">
+        <div class="label">Total Submissions</div>
+        <div class="value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Average Score</div>
+        <div class="value" id="statAvg">0.0 / 30</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Highest Score</div>
+        <div class="value" id="statMax">0 / 30</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search by student name or group..."
+        oninput="renderTable()"
+      />
+      <div class="status-note" id="statusNote">Loading...</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Full Name</th>
+            <th>Group</th>
+            <th>Total Score</th>
+            <th>Easy</th>
+            <th>Medium</th>
+            <th>Hard</th>
+            <th>Submitted At</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="submissionsBody"></tbody>
+      </table>
+      <div class="empty-state" id="emptyState" style="display: none;">
+        No quiz submissions found yet.
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

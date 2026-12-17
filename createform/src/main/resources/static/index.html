@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Present Perfect Continuous — 30-Question Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/quiz.css" />
+</head>
+<body>
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-label" id="progressLabel">0 / 30 answered</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="badge-uni">Svay Rieng University • English Associate</div>
+      <h1>Present Perfect Continuous Quiz</h1>
+      <p>30 Questions (Easy → Medium → Hard) • Subject: Translation and Interpretation • Teacher: Mr. Kong Visal</p>
+    </header>
+
+    <div class="student-box">
+      <div class="field">
+        <label for="studentName">Full Name</label>
+        <input type="text" id="studentName" placeholder="Enter your name..." />
+      </div>
+      <div class="field">
+        <label for="studentGroup">Group / Class</label>
+        <input type="text" id="studentGroup" placeholder="Enter group or class..." />
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button type="button" class="tab active" data-filter="all">All (30)</button>
+      <button type="button" class="tab" data-filter="easy">Easy (1–10)</button>
+      <button type="button" class="tab" data-filter="medium">Medium (11–20)</button>
+      <button type="button" class="tab" data-filter="hard">Hard (21–30)</button>
+    </div>
+
+    <div id="result"></div>
+    <form id="quizForm"></form>
+
+    <div class="actions">
+      <button type="button" class="btn btn-submit" id="submitBtn" onclick="checkAnswers()">Check Answers</button>
+      <button type="button" class="btn btn-reset" onclick="resetQuiz()">Reset</button>
+    </div>
+
+    <footer>
+      Present Perfect Continuous • Group Presentation Practice Quiz
+    </footer>
+  </div>
+
+  <script src="/js/quiz.js"></script>
+</body>
+</html>
